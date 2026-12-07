@@ -88,6 +88,8 @@ here is source code.
 | macOS | `Cohort_<version>_universal.zip` | The same app, zipped, for scripted installs. |
 | Windows | `Cohort_<version>_x64-setup.exe` | Windows 10 or 11. Installs for you alone, no administrator prompt. |
 | Linux | `Cohort_<version>_amd64.deb` | Ubuntu 22.04 or later, and Debian. |
+| CLI | `cohort-cli_<version>_<system>.tar.gz` or `.zip` | The `cohort` command alone, for a server; the install line below fetches it. |
+| CLI | `install.sh`, `install.ps1` | The one-line install below. |
 | Hub | `cohort-hub_<version>_linux-x86_64.tar.gz` | Only if you run your own server; see the end of this page. |
 | All | `SHA256SUMS` | Checksums for every file above. |
 
@@ -113,6 +115,18 @@ installers altogether; Cohort cannot be installed there until it is signed.
 Then open Cohort from your applications. Window sharing works on an X11
 session. On Wayland (Ubuntu's default) only some windows can be shared; to
 share any window, choose "Ubuntu on Xorg" from the gear on the login screen.
+
+**A server, or any machine from a terminal.** One line installs the
+`cohort` command, signs the machine in by a link you approve on any device
+of yours, and serves it as a service from boot until you stop it:
+
+    curl -fsSL https://github.com/irakr/cohort-release/releases/latest/download/install.sh | sh
+
+On Windows, in PowerShell:
+
+    irm https://github.com/irakr/cohort-release/releases/latest/download/install.ps1 | iex
+
+Run it again to upgrade; `sh -s -- --uninstall` takes it away.
 
 ## First run
 
