@@ -87,7 +87,8 @@ here is source code.
 | macOS | `Cohort_<version>_universal.dmg` | Intel and Apple Silicon, macOS 11 or later. |
 | macOS | `Cohort_<version>_universal.zip` | The same app, zipped, for scripted installs. |
 | Windows | `Cohort_<version>_x64-setup.exe` | Windows 10 or 11. Installs for you alone, no administrator prompt. |
-| Linux | `Cohort_<version>_amd64.deb` | Ubuntu 22.04 or later, and Debian. |
+| Linux | `Cohort_<version>_amd64.deb` | Intel and AMD, Ubuntu 22.04 or later, and Debian. |
+| Linux | `Cohort_<version>_arm64.deb` | ARM (a DGX Spark, a Raspberry Pi), Ubuntu 22.04 or later, and Debian. |
 | CLI | `cohort-cli_<version>_<system>.tar.gz` or `.zip` | The `cohort` command alone, for a server; the install line below fetches it. |
 | CLI | `install.sh`, `install.ps1` | The one-line install below. |
 | Hub | `cohort-hub_<version>_linux-x86_64.tar.gz` | Only if you run your own server; see the end of this page. |
@@ -108,7 +109,8 @@ machine does not have it, so stay online the first time. On a Windows 11
 machine with Smart App Control turned on, Windows refuses unsigned
 installers altogether; Cohort cannot be installed there until it is signed.
 
-**Linux.**
+**Linux.** The `amd64` file on an Intel or AMD machine, `arm64` on an ARM
+one (`dpkg --print-architecture` says which):
 
     sudo apt install ./Cohort_<version>_amd64.deb
 
